@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parvathi S. — Astronomy & Astrophysics</title>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), DM Sans (UI), Caveat (Hand-lettered), JetBrains Mono (Coordinates) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#E7EEE3',
+            surface: '#F6F8F3',
+            ink: '#3E2B1F',
+            stoneInk: '#6E5B4F',
+            terracotta: '#D4822A',
+            amberGlow: '#F2B544',
+            skyTint: '#8EA684',
+            sageTint: '#6E8867',
+            ochreTint: '#E8A838',
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --paper: #E7EEE3;
+      --surface: #F6F8F3;
+      --ink: #3E2B1F;
+      --stone: #6E5B4F;
+      --amber: #D4822A;
+      --amber-glow: #F2B544;
+      --sage: #7D9676;
+    }
+
+    html, body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Soft Sage Sketchbook Paper Grain + Faint Drafting Grid */
+    .paper-bg {
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(62, 43, 31, 0.04) 1px, transparent 0),
+        linear-gradient(to right, rgba(62, 43, 31, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(62, 43, 31, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+      background-position: 0 0, -1px -1px, -1px -1px;
+    }
+
+    /* Clean Frosted Card with Neutral Uncolored Border */
+    .sketch-card {
+      background: rgba(246, 248, 243, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(30, 30, 28, 0.12);
+      border-radius: 24px;
+      box-shadow: 0 6px 24px rgba(30, 30, 28, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sketch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(30, 30, 28, 0.08);
+    }
+
+    /* Hand-drawn underline for nav links */
+    .nav-link {
+      position: relative;
+      color: var(--stone);
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--ink);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background: var(--amber);
+      border-radius: 99px;
+      transform: scaleX(0) rotate(-1deg);
+      transform-origin: left center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1) rotate(-1deg);
+    }
+
+    /* ============================================================
+       SLIDE-IN FROM BOTH SIDES OPENING & SCROLL ANIMATIONS
+       (Animate once cleanly, then remain completely static)
+       ============================================================ */
+    .anim-from-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .anim-from-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .anim-settle-center {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .anim-visible {
+      opacity: 1 !important;
+      transform: translate(0, 0) scale(1) !important;
+    }
+
+    /* Choreographed Delays for Opening Sequence */
+    .delay-150 { transition-delay: 150ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-500 { transition-delay: 500ms; }
+    .delay-700 { transition-delay: 700ms; }
+    .delay-900 { transition-delay: 900ms; }
+
+    /* Canvas cursor feedback */
+    #earth-canvas {
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    #earth-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Subtle watercolor pill badge */
+    .watercolor-tag {
+      border: 1px solid rgba(30, 30, 28, 0.16);
+      border-radius: 999px;
+    }
+
+    /* Smooth scroll-driven fade for persistent background */
+    #persistent-bg {
+      transition: opacity 0.15s linear;
+      will-change: opacity;
+    }
+
+    /* Gentle organic star twinkle with warm Amber Glow */
+    @keyframes star-twinkle {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: drop-shadow(0 0 4px rgba(242, 181, 68, 0.55));
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.84);
+        filter: drop-shadow(0 0 1px rgba(242, 181, 68, 0.15));
+      }
+    }
+
+    .star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: star-twinkle var(--twinkle-dur, 3.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
+    }
+  </style>
+</head>
+<body class="paper-bg antialiased selection:bg-[#F2B544]/35 selection:text-ink">
+
+  <!-- ============================================================
+       PERSISTENT FIXED BACKGROUND: 3D SKETCHED EARTH & 4 DOODLES
+       (Stays fixed behind the entire vertical scroll of the site)
+       ============================================================ -->
+  <div id="persistent-bg" class="fixed inset-0 z-0 overflow-hidden">
+    <!-- Interactive 3D Conceptual Sketch Earth Canvas -->
+    <canvas id="earth-canvas" class="absolute inset-0 w-full h-full z-0" aria-label="Interactive 3D conceptual sketch of Earth"></canvas>
+
+    <!-- Hand-Drawn Left Margin Astronomy Doodles (Slide in from Left) -->
+    <div class="pointer-events-none absolute left-4 sm:left-10 lg:left-16 top-28 bottom-12 w-28 sm:w-44 hidden sm:flex flex-col justify-between z-10 anim-from-left delay-500" data-hero-anim>
+      <!-- 1. Constellation & Sparkle Doodle -->
+      <svg viewBox="0 0 180 180" class="w-full h-auto opacity-85" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Dashed constellation lines -->
+        <path d="M28 52 L68 38 L108 66 L142 42" stroke="#3E2B1F" stroke-width="1.4" stroke-dasharray="4 4" stroke-linecap="round"/>
+        <path d="M68 38 L82 96 L108 66" stroke="#3E2B1F" stroke-width="1.2" stroke-dasharray="3 4" stroke-linecap="round"/>
+        <!-- Hand-drawn watercolor star 1 -->
+        <path class="star-twinkle" style="--twinkle-dur: 3.1s; --twinkle-delay: 0.2s;" d="M68 28 L71 35 L78 38 L71 41 L68 48 L65 41 L58 38 L65 35 Z" fill="#F2B544" stroke="#3E2B1F" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Star 2 -->
+        <circle class="star-twinkle" style="--twinkle-dur: 3.8s; --twinkle-delay: 1.1s;" cx="28" cy="52" r="4" fill="#8EA684" stroke="#3E2B1F" stroke-width="1.4"/>
+        <!-- Star 3 -->
+        <path class="star-twinkle" style="--twinkle-dur: 2.7s; --twinkle-delay: 0.7s;" d="M142 32 L145 39 L152 42 L145 45 L142 52 L139 45 L132 42 L139 39 Z" fill="#D4822A" stroke="#3E2B1F" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Small crescent moon -->
+        <path d="M44 128 C34 126 28 116 32 106 C36 96 48 93 56 98 C47 99 42 107 44 116 C45 122 50 126 55 127 C51 129 47 129 44 128 Z" fill="#8EA684" stroke="#3E2B1F" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- Sketch annotation -->
+        <text x="16" y="158" font-family="Caveat, cursive" font-size="16" fill="#6E5B4F">Orion · RA 05h 35m</text>
+      </svg>
+
+      <!-- 2. Tiny Sketched Telescope Doodle -->
+      <svg viewBox="0 0 160 130" class="w-36 h-auto opacity-80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Telescope tube -->
+        <path d="M32 62 L114 26 L122 44 L40 78 Z" fill="#F6F8F3" stroke="#3E2B1F" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M104 30 L112 48" stroke="#3E2B1F" stroke-width="1.6"/>
+        <path d="M24 68 L36 63 L41 75 L29 80 Z" fill="#D4822A" stroke="#3E2B1F" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- Tripod -->
+        <path d="M74 64 L54 114 M74 64 L76 116 M74 64 L98 112" stroke="#3E2B1F" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Star spark near lens -->
+        <path class="star-twinkle" style="--twinkle-dur: 2.9s; --twinkle-delay: 0.4s;" d="M134 16 L136 22 L142 24 L136 26 L134 32 L132 26 L126 24 L132 22 Z" fill="#F2B544" stroke="#3E2B1F" stroke-width="1.3"/>
+      </svg>
+    </div>
+
+    <!-- Hand-Drawn Right Margin Astronomy Doodles (Slide in from Right) -->
+    <div class="pointer-events-none absolute right-4 sm:right-10 lg:right-16 top-28 bottom-12 w-28 sm:w-44 hidden sm:flex flex-col justify-between items-end z-10 anim-from-right delay-500" data-hero-anim>
+      <!-- 3. Orbital Loop & Ringed Planet Doodle -->
+      <svg viewBox="0 0 180 170" class="w-full h-auto opacity-85" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Dashed orbital arc -->
+        <path d="M18 42 C52 18 116 20 156 54" stroke="#3E2B1F" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round"/>
+        <!-- Ringed planet -->
+        <circle cx="96" cy="84" r="18" fill="#8EA684" fill-opacity="0.65" stroke="#3E2B1F" stroke-width="1.7"/>
+        <ellipse cx="96" cy="84" rx="36" ry="10" transform="rotate(-18 96 84)" stroke="#3E2B1F" stroke-width="1.6"/>
+        <!-- Accent stars -->
+        <path class="star-twinkle" style="--twinkle-dur: 3.4s; --twinkle-delay: 0.9s;" d="M144 106 L147 113 L154 116 L147 119 L144 126 L141 119 L134 116 L141 113 Z" fill="#D4822A" stroke="#3E2B1F" stroke-width="1.4" stroke-linejoin="round"/>
+        <circle class="star-twinkle" style="--twinkle-dur: 4.1s; --twinkle-delay: 1.6s;" cx="48" cy="118" r="3.5" fill="#F2B544" stroke="#3E2B1F" stroke-width="1.3"/>
+        <text x="48" y="152" font-family="Caveat, cursive" font-size="16" fill="#6E5B4F">23.5° axial tilt</text>
+      </svg>
+
+      <!-- 4. Hand-Sketched Spiral Galaxy (M31 Andromeda) & Streaking Comet -->
+      <svg viewBox="0 0 180 165" class="w-full h-auto opacity-85" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft watercolor outer galaxy halo -->
+        <ellipse cx="94" cy="78" rx="46" ry="19" transform="rotate(-24 94 78)" fill="#8EA684" fill-opacity="0.28" />
+        <ellipse cx="94" cy="78" rx="28" ry="11" transform="rotate(-24 94 78)" fill="#F2B544" fill-opacity="0.32" />
+
+        <!-- Hand-drawn spiral arms (Andromeda M31) -->
+        <path d="M94 78 C108 66, 128 60, 138 66 C144 70, 134 86, 114 96 C92 106, 62 106, 48 94"
+              stroke="#3E2B1F" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M94 78 C80 90, 60 96, 50 90 C44 86, 54 70, 74 60 C96 50, 126 50, 140 62"
+              stroke="#3E2B1F" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M62 88 C74 96, 98 95, 118 85" stroke="#3E2B1F" stroke-width="1.15" stroke-dasharray="3 4" stroke-linecap="round" />
+
+        <!-- Glowing amber galactic core -->
+        <ellipse cx="94" cy="78" rx="10" ry="6.5" transform="rotate(-24 94 78)" fill="#F2B544" stroke="#3E2B1F" stroke-width="1.5" />
+        <circle cx="94" cy="78" r="2.2" fill="#F6F8F3" />
+
+        <!-- Curved dashed comet tail & amber comet head -->
+        <path d="M138 24 C122 26, 108 32, 92 42" stroke="#D4822A" stroke-width="1.4" stroke-dasharray="4 3.5" stroke-linecap="round" />
+        <path d="M142 30 C128 33, 116 38, 104 45" stroke="#3E2B1F" stroke-width="1.1" stroke-dasharray="2.5 4" stroke-linecap="round" opacity="0.7" />
+        <circle cx="142" cy="24" r="5" fill="#D4822A" stroke="#3E2B1F" stroke-width="1.5" />
+        <circle cx="140.5" cy="22.8" r="1.4" fill="#F6F8F3" />
+
+        <!-- Twinkling 4-pointed field stars -->
+        <path class="star-twinkle" style="--twinkle-dur: 2.8s; --twinkle-delay: 0.5s;" d="M36 46 L38.5 52 L44.5 54.5 L38.5 57 L36 63 L33.5 57 L27.5 54.5 L33.5 52 Z" fill="#8EA684" stroke="#3E2B1F" stroke-width="1.4" stroke-linejoin="round" />
+        <path class="star-twinkle" style="--twinkle-dur: 3.6s; --twinkle-delay: 1.3s;" d="M148 96 L150 101 L155 103 L150 105 L148 110 L146 105 L141 103 L146 101 Z" fill="#F2B544" stroke="#3E2B1F" stroke-width="1.3" stroke-linejoin="round" />
+        <circle class="star-twinkle" style="--twinkle-dur: 3.9s; --twinkle-delay: 0.8s;" cx="58" cy="116" r="3" fill="#D4822A" stroke="#3E2B1F" stroke-width="1.2" />
+
+        <!-- Hand-lettered sketch annotation -->
+        <text x="58" y="148" font-family="Caveat, cursive" font-size="16" fill="#6E5B4F">M31 · 2.5M ly</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TOP NAVIGATION BAR (Inspired by belleduffner.com)
+       ============================================================ -->
+  <header id="top-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-paper/80 backdrop-blur-md border-b border-transparent">
+    <nav class="max-w-5xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between md:justify-center md:gap-12">
+
+      <!-- Left Nav Links (Slide in from Left) -->
+      <div class="hidden md:flex items-center gap-9 anim-from-left delay-150" data-hero-anim>
+        <a href="#observations" class="nav-link text-[15px] font-medium tracking-tight">Observations</a>
+        <a href="#workflow" class="nav-link text-[15px] font-medium tracking-tight">Workflow</a>
+      </div>
+
+      <!-- Center Hand-Lettered Brand Mark -->
+      <a href="#hero" aria-label="Parvathi S. Home"
+         class="font-hand text-4xl sm:text-[42px] font-bold tracking-tight text-ink leading-none select-none hover:opacity-80 transition-opacity anim-settle-center delay-300"
+         data-hero-anim>
+        parvathi
+      </a>
+
+      <!-- Right Nav Links (Slide in from Right) -->
+      <div class="hidden md:flex items-center gap-9 anim-from-right delay-150" data-hero-anim>
+        <a href="#about" class="nav-link text-[15px] font-medium tracking-tight">About</a>
+        <a href="#cv-section" class="nav-link text-[15px] font-medium tracking-tight">CV</a>
+        <a href="#contact" class="nav-link text-[15px] font-medium tracking-tight">Contact</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu"
+              class="md:hidden p-2.5 rounded-xl border border-neutral-900/15 text-ink hover:bg-neutral-900/5 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-md border-b border-neutral-900/10 px-6 pb-6 pt-2">
+      <div class="flex flex-col gap-4 text-center">
+        <a href="#observations" class="mobile-nav-link py-2 text-base font-medium text-ink">Observations</a>
+        <a href="#workflow" class="mobile-nav-link py-2 text-base font-medium text-ink">Workflow</a>
+        <a href="#about" class="mobile-nav-link py-2 text-base font-medium text-ink">About</a>
+        <a href="#cv-section" class="mobile-nav-link py-2 text-base font-medium text-ink">CV</a>
+        <a href="#contact" class="mobile-nav-link py-2 text-base font-medium text-ink">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO SECTION (Overlays the Persistent 3D Sketched Earth)
+       ============================================================ -->
+  <section id="hero" class="relative z-10 min-h-[70svh] sm:min-h-[74svh] w-full flex items-center justify-center pt-24 pb-8 overflow-hidden pointer-events-none">
+    <!-- Centered Editorial Hero Content (Belle Duffner Inspired) -->
+    <div class="relative z-20 max-w-3xl mx-auto px-6 text-center pointer-events-none">
+      <!-- Two-Tone Editorial Serif Headline with Strong Hierarchy -->
+      <h1 class="font-serif anim-settle-center delay-700" data-hero-anim>
+        <span class="block text-[44px] sm:text-[62px] md:text-[74px] font-semibold leading-[1.08] tracking-[-0.025em] text-ink">
+          Hello, I’m Parvathi.
+        </span>
+        <span class="block text-[19px] sm:text-[24px] md:text-[28px] font-normal leading-[1.38] text-stoneInk mt-3.5 max-w-xl mx-auto">
+          Charting night skies from Ladakh’s thin mountain air to Kerala’s coastal horizons.
+        </span>
+      </h1>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MAIN CONTENT SECTIONS (Parvathi S.'s Real Portfolio Content)
+       ============================================================ -->
+  <main class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pb-16 space-y-16 sm:space-y-20">
+
+    <!-- 1. FIELD NOTES / ABOUT ME (Single Open Horizontal Section) -->
+    <section id="about" class="scroll-mt-24 pt-0">
+      <div class="flex items-baseline justify-between mb-6 sm:mb-7 border-b border-neutral-900/12 pb-2.5">
+        <div class="bg-paper/85 backdrop-blur-sm px-4 py-1.5 -ml-3 rounded-2xl">
+          <span class="font-hand text-2xl text-terracotta block leading-none">01. Field Notes</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-0.5">About Me</h2>
+        </div>
+      </div>
+
+      <!-- Single Horizontal Two-Column Layout (Cropped Equal-Height Portrait Left · Compact About Me Right) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-stretch">
+
+        <!-- ==========================================================
+             LEFT: CROPPED EQUAL-HEIGHT ROUNDED PORTRAIT
+             Uses absolute positioning on desktop so the photo crops cleanly
+             to match the exact height of the About Me card beside it.
+             ========================================================== -->
+        <div class="md:col-span-5 scroll-reveal anim-from-left flex">
+          <div id="profile-pic-frame" class="relative w-full aspect-[4/3] md:aspect-auto md:h-full rounded-3xl border border-neutral-900/12 bg-surface/90 overflow-hidden flex items-center justify-center shadow-[0_6px_24px_rgba(30,30,28,0.05)]">
+            <!-- Minimal fallback if no image loads -->
+            <div id="profile-pic-fallback" class="flex flex-col items-center justify-center text-center p-6 opacity-50">
+              <svg class="w-14 h-14 text-ink/60" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8" stroke-dasharray="3 2"/>
+                <path d="M12 4v16M4 12h16" stroke-opacity="0.3"/>
+                <path d="M12 8l1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2z" fill="#F2B544" stroke="#3E2B1F"/>
+              </svg>
+            </div>
+            <!-- Cropped portrait that never stretches the section height -->
+            <img id="profile-pic-img"
+                 alt="Parvathi S."
+                 referrerpolicy="no-referrer"
+                 class="hidden absolute inset-0 w-full h-full object-cover object-[50%_20%] rounded-3xl" />
+          </div>
+        </div>
+
+        <!-- RIGHT: COMPACT, NATURAL ABOUT ME + EDUCATION & CV -->
+        <div class="md:col-span-7 scroll-reveal anim-from-right flex flex-col space-y-4 bg-surface/92 backdrop-blur-sm border border-neutral-900/12 rounded-3xl p-6 sm:p-7 shadow-[0_6px_24px_rgba(30,30,28,0.05)]">
+          <p class="font-mono text-xs uppercase tracking-wider text-stoneInk">
+            BS-MS Astronomy &amp; Astrophysics &middot; Sindhu Central University, Ladakh &middot; First Semester
+          </p>
+
+          <p class="font-serif text-xl sm:text-[24px] leading-snug text-ink font-normal">
+            I collect pieces of the night sky with a pocket sensor and turn them into calibrated star maps.
+          </p>
+
+          <p class="text-[15px] leading-relaxed text-ink/85">
+            Splitting my skies between Ladakh’s thin, crystal-clear Himalayan air and Kerala’s warm, humid
+            coastal horizons has taught me how much atmosphere shapes every photon we see. Using manual
+            smartphone exposures, WCS plate-solving on
+            <code class="font-mono text-xs bg-neutral-900/[0.06] px-1.5 py-0.5 rounded-md">nova.astrometry.net</code>,
+            and unWISE infrared overlays, I document how familiar constellations shift across latitude,
+            altitude, and light.
+          </p>
+
+          <!-- Compact Education & CV Strip -->
+          <div id="cv-section" class="pt-4 mt-1 border-t border-dashed border-neutral-900/15 scroll-mt-28">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+              <div>
+                <p class="text-[11px] font-mono uppercase tracking-wider text-stoneInk mb-1.5">Education</p>
+                <p class="text-sm font-semibold text-ink leading-snug">BS-MS Astronomy &amp; Astrophysics</p>
+                <p class="text-sm text-ink/80 mt-0.5">Sindhu Central University, Ladakh</p>
+                <p class="text-xs font-mono text-stoneInk mt-1">2026–Present</p>
+              </div>
+
+              <!-- ==========================================================
+                   CURRICULUM VITAE (PDF VIA GOOGLE DRIVE OR DIRECT URL)
+                   Paste your CV link in MEDIA_CONFIG.cvPdf in the <script>.
+                   ========================================================== -->
+              <div>
+                <p class="text-[11px] font-mono uppercase tracking-wider text-stoneInk mb-2">Curriculum Vitae</p>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button id="cv-view-btn" type="button"
+                          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-surface text-xs font-medium hover:bg-[#523A2A] transition-colors cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-amberGlow" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                    <span>View CV</span>
+                  </button>
+                  <a id="cv-download-btn" href="#cv-section" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-neutral-900/20 text-ink text-xs font-medium hover:bg-neutral-900/5 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+                    </svg>
+                    <span>Download PDF</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TOOLS & OBSERVATIONAL WORKFLOW SECTION -->
+    <section id="workflow" class="scroll-mt-24">
+      <div class="flex items-baseline justify-between mb-6 sm:mb-7 border-b border-neutral-900/12 pb-2.5">
+        <div class="bg-paper/85 backdrop-blur-sm px-4 py-1.5 -ml-3 rounded-2xl">
+          <span class="font-hand text-2xl text-terracotta block leading-none">02. Methodology</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-0.5">Tools &amp; Observational Workflow</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="sketch-card p-5 scroll-reveal anim-from-left">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-skyTint border border-neutral-900/20 mb-3"></span>
+          <h3 class="font-serif text-xl font-medium text-ink mb-1.5">Smartphone Pro Mode</h3>
+          <p class="text-sm leading-relaxed text-stoneInk">
+            Manual shutter speed, ISO, and infinity focus to pull faint starfields out of dark skies without specialized rigs.
+          </p>
+        </article>
+
+        <article class="sketch-card p-5 scroll-reveal anim-from-left">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-amberGlow border border-neutral-900/20 mb-3"></span>
+          <h3 class="font-serif text-xl font-medium text-ink mb-1.5">nova.astrometry.net</h3>
+          <p class="text-sm leading-relaxed text-stoneInk">
+            Blind WCS plate-solving to lock exact RA/Dec coordinates, annotate constellations, and pair captures with unWISE infrared maps.
+          </p>
+        </article>
+
+        <article class="sketch-card p-5 scroll-reveal anim-from-right">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-sageTint border border-neutral-900/20 mb-3"></span>
+          <h3 class="font-serif text-xl font-medium text-ink mb-1.5">Native Gallery Editor</h3>
+          <p class="text-sm leading-relaxed text-stoneInk">
+            Light-touch contrast, shadow, and white-balance tuning to suppress skyglow while preserving true star colors.
+          </p>
+        </article>
+
+        <article class="sketch-card p-5 scroll-reveal anim-from-right">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-terracotta border border-neutral-900/20 mb-3"></span>
+          <h3 class="font-serif text-xl font-medium text-ink mb-1.5">Canva</h3>
+          <p class="text-sm leading-relaxed text-stoneInk">
+            Composing clean side-by-side optical, annotated, and infrared comparison plates for field documentation.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. OBSERVATIONAL ASTRONOMY & ASTROPHOTOGRAPHY LOG -->
+    <section id="observations" class="scroll-mt-24">
+      <div class="flex items-baseline justify-between mb-6 sm:mb-7 border-b border-neutral-900/12 pb-2.5">
+        <div class="bg-paper/85 backdrop-blur-sm px-4 py-1.5 -ml-3 rounded-2xl">
+          <span class="font-hand text-2xl text-terracotta block leading-none">03. Sky Log</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-0.5">Observational Astronomy &amp; Astrophotography</h2>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Observation Entry 01 -->
+        <article class="sketch-card p-6 sm:p-8 scroll-reveal anim-from-left">
+          <div class="mb-5">
+            <span class="font-mono text-xs text-terracotta uppercase tracking-wider">Observation 01</span>
+            <h3 class="font-serif text-2xl font-medium text-ink mt-0.5">Night Sky Field Calibration — Entry I</h3>
+          </div>
+
+          <!-- Metadata Tags -->
+          <div class="flex flex-wrap gap-2 mb-6 text-xs font-mono text-stoneInk">
+            <span class="px-3 py-1 rounded-full bg-neutral-900/[0.04] border border-neutral-900/10">Date: TBD</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-900/[0.04] border border-neutral-900/10">Site: Ladakh / Kerala</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-900/[0.04] border border-neutral-900/10">RA/Dec: Plate-Solved WCS</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-900/[0.04] border border-neutral-900/10">Camera: Smartphone Pro Mode</span>
+          </div>
+
+          <!-- 3-Column Image Comparison Grid
+               HOW TO ADD IMAGES: Paste Google Drive links in MEDIA_CONFIG.observations.obs1 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="obs-img-slot rounded-2xl border border-dashed border-neutral-900/20 bg-paper/75 p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs1" data-slot="processed">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk">
+                <span>01 / OPTICAL</span>
+                <span>RAW → PROCESSED</span>
+              </div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-skyTint/75 mx-auto"></div>
+            </div>
+
+            <div class="obs-img-slot rounded-2xl border border-dashed border-neutral-900/20 bg-paper/75 p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs1" data-slot="annotated">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk">
+                <span>02 / WCS</span>
+                <span>ASTROMETRY.NET</span>
+              </div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-amberGlow/80 mx-auto"></div>
+            </div>
+
+            <div class="obs-img-slot rounded-2xl border border-dashed border-neutral-900/20 bg-paper/75 p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs1" data-slot="infrared">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk">
+                <span>03 / INFRARED</span>
+                <span>unWISE SURVEY</span>
+              </div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-terracotta/75 mx-auto"></div>
+            </div>
+          </div>
+
+          <!-- Observation Footer Strip: Astrometry.net Solution Link -->
+          <div class="mt-5 pt-4 border-t border-dashed border-neutral-900/15 flex items-center justify-end">
+            <a href="https://nova.astrometry.net/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-mono px-4 py-1.5 rounded-full border border-neutral-900/20 text-ink/85 hover:bg-ink hover:text-surface transition-colors">
+              <span>Astrometry.net Solution — View Interactive Field ↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Observation Entry 02 -->
+        <article class="sketch-card p-6 sm:p-8 scroll-reveal anim-from-right">
+          <div class="mb-5">
+            <span class="font-mono text-xs text-terracotta uppercase tracking-wider">Observation 02</span>
+            <h3 class="font-serif text-2xl font-medium text-ink mt-0.5">Night Sky Field Calibration — Entry II</h3>
+          </div>
+
+          <!-- Metadata Tags -->
+          <div class="flex flex-wrap gap-2 mb-6 text-xs font-mono text-stoneInk">
+            <span class="px-3 py-1 rounded-full bg-neutral-900/[0.04] border border-neutral-900/10">Date: TBD</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-900/[0.04] border border-neutral-900/10">Site: Ladakh / Kerala</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-900/[0.04] border border-neutral-900/10">RA/Dec: Plate-Solved WCS</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-900/[0.04] border border-neutral-900/10">Camera: Smartphone Pro Mode</span>
+          </div>
+
+          <!-- 3-Column Image Comparison Grid
+               HOW TO ADD IMAGES: Paste Google Drive links in MEDIA_CONFIG.observations.obs2 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="obs-img-slot rounded-2xl border border-dashed border-neutral-900/20 bg-paper/75 p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs2" data-slot="processed">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk">
+                <span>01 / OPTICAL</span>
+                <span>RAW → PROCESSED</span>
+              </div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-skyTint/75 mx-auto"></div>
+            </div>
+
+            <div class="obs-img-slot rounded-2xl border border-dashed border-neutral-900/20 bg-paper/75 p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs2" data-slot="annotated">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk">
+                <span>02 / WCS</span>
+                <span>ASTROMETRY.NET</span>
+              </div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-amberGlow/80 mx-auto"></div>
+            </div>
+
+            <div class="obs-img-slot rounded-2xl border border-dashed border-neutral-900/20 bg-paper/75 p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs2" data-slot="infrared">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk">
+                <span>03 / INFRARED</span>
+                <span>unWISE SURVEY</span>
+              </div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-terracotta/75 mx-auto"></div>
+            </div>
+          </div>
+
+          <!-- Observation Footer Strip: Astrometry.net Solution Link -->
+          <div class="mt-5 pt-4 border-t border-dashed border-neutral-900/15 flex items-center justify-end">
+            <a href="https://nova.astrometry.net/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-mono px-4 py-1.5 rounded-full border border-neutral-900/20 text-ink/85 hover:bg-ink hover:text-surface transition-colors">
+              <span>Astrometry.net Solution — View Interactive Field ↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- =========================================================================
+             FUTURE OBSERVATION SLOTS (#3, #4, #5) — COMMENTED OUT BY DEFAULT
+             HOW TO ENABLE A NEW OBSERVATION:
+             1. Remove the opening `<!--` and closing `-- >` around the entry you want.
+             2. Update the Title, Date, Site, RA/Dec, Camera, and Astrometry.net link.
+             3. Paste the 3 Google Drive image links under MEDIA_CONFIG.observations
+                (obs3 / obs4 / obs5) in the <script> section at the bottom.
+             ========================================================================= -->
+
+        <!--
+        <article class="sketch-card p-6 sm:p-8 scroll-reveal anim-from-left">
+          <div class="mb-5">
+            <span class="font-mono text-xs text-terracotta uppercase tracking-wider">Observation 03</span>
+            <h3 class="font-serif text-2xl font-medium text-ink mt-0.5">[Target Name / Constellation — Entry III]</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-6 text-xs font-mono text-stoneInk">
+            <span class="px-2.5 py-1 rounded-lg bg-ink/[0.04] border border-ink/10">Date: YYYY-MM-DD</span>
+            <span class="px-2.5 py-1 rounded-lg bg-ink/[0.04] border border-ink/10">Site: Ladakh / Kerala</span>
+            <span class="px-2.5 py-1 rounded-lg bg-ink/[0.04] border border-ink/10">RA/Dec: 00h 00m / +00° 00'</span>
+            <span class="px-2.5 py-1 rounded-lg bg-ink/[0.04] border border-ink/10">Camera: Smartphone Pro Mode</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="obs-img-slot rounded-xl border border-dashed border-ink/35 bg-paper p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs3" data-slot="processed">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk"><span>01 / OPTICAL</span><span>RAW → PROCESSED</span></div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-skyTint/70 mx-auto"></div>
+            </div>
+            <div class="obs-img-slot rounded-xl border border-dashed border-ink/35 bg-paper p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs3" data-slot="annotated">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk"><span>02 / WCS</span><span>ASTROMETRY.NET</span></div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-ochreTint/70 mx-auto"></div>
+            </div>
+            <div class="obs-img-slot rounded-xl border border-dashed border-ink/35 bg-paper p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs3" data-slot="infrared">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk"><span>03 / INFRARED</span><span>unWISE SURVEY</span></div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-terracotta/70 mx-auto"></div>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-dashed border-ink/20 flex items-center justify-end">
+            <a href="https://nova.astrometry.net/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-mono px-4 py-1.5 rounded-full border border-ink/25 text-ink/85 hover:bg-ink hover:text-paper transition-colors">
+              <span>Astrometry.net Solution — View Interactive Field ↗</span>
+            </a>
+          </div>
+        </article>
+        -->
+
+        <!--
+        <article class="sketch-card p-6 sm:p-8 scroll-reveal anim-from-right">
+          <div class="mb-5">
+            <span class="font-mono text-xs text-terracotta uppercase tracking-wider">Observation 04</span>
+            <h3 class="font-serif text-2xl font-medium text-ink mt-0.5">[Target Name / Constellation — Entry IV]</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-6 text-xs font-mono text-stoneInk">
+            <span class="px-2.5 py-1 rounded-lg bg-ink/[0.04] border border-ink/10">Date: YYYY-MM-DD</span>
+            <span class="px-2.5 py-1 rounded-lg bg-ink/[0.04] border border-ink/10">Site: Ladakh / Kerala</span>
+            <span class="px-2.5 py-1 rounded-lg bg-ink/[0.04] border border-ink/10">RA/Dec: 00h 00m / +00° 00'</span>
+            <span class="px-2.5 py-1 rounded-lg bg-ink/[0.04] border border-ink/10">Camera: Smartphone Pro Mode</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="obs-img-slot rounded-xl border border-dashed border-ink/35 bg-paper p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs4" data-slot="processed">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk"><span>01 / OPTICAL</span><span>RAW → PROCESSED</span></div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-skyTint/70 mx-auto"></div>
+            </div>
+            <div class="obs-img-slot rounded-xl border border-dashed border-ink/35 bg-paper p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs4" data-slot="annotated">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk"><span>02 / WCS</span><span>ASTROMETRY.NET</span></div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-ochreTint/70 mx-auto"></div>
+            </div>
+            <div class="obs-img-slot rounded-xl border border-dashed border-ink/35 bg-paper p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs4" data-slot="infrared">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk"><span>03 / INFRARED</span><span>unWISE SURVEY</span></div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-terracotta/70 mx-auto"></div>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-dashed border-ink/20 flex items-center justify-end">
+            <a href="https://nova.astrometry.net/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-mono px-4 py-1.5 rounded-full border border-ink/25 text-ink/85 hover:bg-ink hover:text-paper transition-colors">
+              <span>Astrometry.net Solution — View Interactive Field ↗</span>
+            </a>
+          </div>
+        </article>
+        -->
+
+        <!--
+        <article class="sketch-card p-6 sm:p-8 scroll-reveal anim-from-left">
+          <div class="mb-5">
+            <span class="font-mono text-xs text-terracotta uppercase tracking-wider">Observation 05</span>
+            <h3 class="font-serif text-2xl font-medium text-ink mt-0.5">[Target Name / Constellation — Entry V]</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-6 text-xs font-mono text-stoneInk">
+            <span class="px-2.5 py-1 rounded-lg bg-ink/[0.04] border border-ink/10">Date: YYYY-MM-DD</span>
+            <span class="px-2.5 py-1 rounded-lg bg-ink/[0.04] border border-ink/10">Site: Ladakh / Kerala</span>
+            <span class="px-2.5 py-1 rounded-lg bg-ink/[0.04] border border-ink/10">RA/Dec: 00h 00m / +00° 00'</span>
+            <span class="px-2.5 py-1 rounded-lg bg-ink/[0.04] border border-ink/10">Camera: Smartphone Pro Mode</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="obs-img-slot rounded-xl border border-dashed border-ink/35 bg-paper p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs5" data-slot="processed">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk"><span>01 / OPTICAL</span><span>RAW → PROCESSED</span></div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-skyTint/70 mx-auto"></div>
+            </div>
+            <div class="obs-img-slot rounded-xl border border-dashed border-ink/35 bg-paper p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs5" data-slot="annotated">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk"><span>02 / WCS</span><span>ASTROMETRY.NET</span></div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-ochreTint/70 mx-auto"></div>
+            </div>
+            <div class="obs-img-slot rounded-xl border border-dashed border-ink/35 bg-paper p-4 flex flex-col justify-between min-h-[185px] overflow-hidden" data-obs="obs5" data-slot="infrared">
+              <div class="flex items-center justify-between text-[11px] font-mono text-stoneInk"><span>03 / INFRARED</span><span>unWISE SURVEY</span></div>
+              <div class="obs-placeholder flex-1"></div>
+              <div class="h-1 w-12 rounded-full bg-terracotta/70 mx-auto"></div>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-dashed border-ink/20 flex items-center justify-end">
+            <a href="https://nova.astrometry.net/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-mono px-4 py-1.5 rounded-full border border-ink/25 text-ink/85 hover:bg-ink hover:text-paper transition-colors">
+              <span>Astrometry.net Solution — View Interactive Field ↗</span>
+            </a>
+          </div>
+        </article>
+        -->
+      </div>
+    </section>
+
+    <!-- 4. CONTACT SECTION -->
+    <section id="contact" class="scroll-mt-24">
+      <div class="sketch-card p-8 sm:p-10 text-center scroll-reveal anim-settle-center">
+        <span class="font-hand text-2xl text-terracotta">Clear skies &amp; conversations</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-1">Get in Touch</h2>
+        <p class="text-stoneInk text-sm sm:text-base max-w-lg mx-auto mt-3">
+          Always happy to swap notes on observational astronomy, smartphone astrophotography, or student research collaborations.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+          <a href="mailto:parvathi@example.com"
+             class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-surface text-sm font-medium hover:bg-[#523A2A] transition-colors">
+            <span>Email</span>
+          </a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-neutral-900/20 text-ink text-sm font-medium hover:bg-neutral-900/5 transition-colors">
+            <span>LinkedIn ↗</span>
+          </a>
+          <a href="https://github.com/parvati2412" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-neutral-900/20 text-ink text-sm font-medium hover:bg-neutral-900/5 transition-colors">
+            <span>GitHub ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 border-t border-neutral-900/10 bg-paper/75 backdrop-blur-[2px] py-8 text-center text-xs font-mono text-stoneInk">
+    <p>&copy; <span id="year"></span> Parvathi S. &middot; Sketched under Ladakh &amp; Kerala skies.</p>
+  </footer>
+
+  <!-- ============================================================
+       IN-PAGE CV PDF VIEWER MODAL
+       ============================================================ -->
+  <div id="cv-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-3 sm:p-6 bg-neutral-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div class="relative w-full max-w-4xl h-[88vh] bg-surface border border-neutral-900/15 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-neutral-900/12 bg-surface">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-amberGlow shrink-0"></span>
+          <h3 id="cv-modal-title" class="font-serif text-lg sm:text-xl font-medium text-ink truncate">Curriculum Vitae — Parvathi S.</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="cv-modal-download" href="#cv-section" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-neutral-900/20 text-ink text-xs font-medium hover:bg-neutral-900/5 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span class="hidden sm:inline">Download PDF</span>
+          </a>
+          <button id="cv-modal-close" type="button" aria-label="Close CV viewer"
+                  class="p-2 rounded-full border border-neutral-900/20 text-ink hover:bg-ink hover:text-surface transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Embedded PDF Frame -->
+      <div class="relative flex-1 bg-neutral-900/[0.04]">
+        <iframe id="cv-modal-iframe" title="Parvathi S. Curriculum Vitae" class="w-full h-full border-0" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       OBSERVATION PHOTO FULL-VIEW LIGHTBOX MODAL
+       ============================================================ -->
+  <div id="photo-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-8 bg-neutral-950/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Observation photo full view">
+    <!-- Close Button -->
+    <button id="lightbox-close" type="button" aria-label="Close full view"
+            class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 p-2.5 rounded-full bg-surface/95 text-ink border border-neutral-900/15 hover:bg-surface transition-colors shadow-lg cursor-pointer">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- Previous Image Button -->
+    <button id="lightbox-prev" type="button" aria-label="Previous observation photo"
+            class="hidden absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-surface/90 text-ink border border-neutral-900/15 hover:bg-surface transition-colors shadow-lg cursor-pointer">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <!-- Next Image Button -->
+    <button id="lightbox-next" type="button" aria-label="Next observation photo"
+            class="hidden absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-surface/90 text-ink border border-neutral-900/15 hover:bg-surface transition-colors shadow-lg cursor-pointer">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <!-- Full-Size Image Container -->
+    <figure class="relative max-w-5xl w-full flex flex-col items-center justify-center">
+      <img id="lightbox-img" alt="Observation full view" referrerpolicy="no-referrer"
+           class="max-w-full max-h-[80vh] w-auto h-auto object-contain rounded-2xl border border-white/15 shadow-2xl bg-neutral-950" />
+      <figcaption id="lightbox-caption" class="mt-4 px-4 py-1.5 rounded-full bg-surface/95 text-ink font-mono text-xs tracking-wide shadow"></figcaption>
+    </figure>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT: GOOGLE DRIVE MEDIA + 3D SKETCH EARTH + UI
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         CENTRAL MEDIA CONFIGURATION (UNIVERSAL LINK SUPPORT)
+         =====================================================================
+         HOW TO USE:
+         You can paste ANY of the following into profilePic or observations:
+           1. Google Drive share link ("Anyone with the link" -> Viewer)
+           2. Any direct external image URL (GitHub, Imgur, Cloudinary, etc.)
+           3. A relative local file path (e.g., "images/profile.jpg")
+         For cvPdf, paste a Google Drive PDF share link or direct PDF URL.
+         ===================================================================== */
+      const MEDIA_CONFIG = {
+        // --- 1. PROFILE PICTURE ---
+        // Accepts Google Drive link, direct image URL, or local path
+        profilePic: "https://drive.google.com/file/d/1lxqZ65SABFWvvNYkEg-Hnn9TUFCdgqZE/view?usp=sharing",
+
+        // --- 2. CURRICULUM VITAE (PDF) ---
+        // Accepts Google Drive PDF link or direct PDF URL
+        cvPdf: "https://drive.google.com/file/d/17ryrDYH80nd5bEPcb293TDgtuajzjpqY/view?usp=sharing",
+
+        // --- 3. OBSERVATION IMAGES ---
+        // Accepts Google Drive links, direct image URLs, or local paths:
+        observations: {
+          obs1: {
+            processed: "https://drive.google.com/file/d/121KfeBIsKMQssPEtIv0tIJAGr5GgY6Xx/view?usp=sharing",
+            annotated: "https://drive.google.com/file/d/121KfeBIsKMQssPEtIv0tIJAGr5GgY6Xx/view?usp=sharing",
+            infrared: "https://drive.google.com/file/d/121KfeBIsKMQssPEtIv0tIJAGr5GgY6Xx/view?usp=sharing"
+          },
+          obs2: {
+            processed: "",
+            annotated: "",
+            infrared: ""
+          },
+          // Uncomment the corresponding HTML card above when you add obs3, obs4, or obs5:
+          obs3: { processed: "", annotated: "", infrared: "" },
+          obs4: { processed: "", annotated: "", infrared: "" },
+          obs5: { processed: "", annotated: "", infrared: "" }
+        }
+      };
+
+      // Extract Google Drive FILE_ID from any Google Drive share URL or raw ID
+      function extractDriveFileId(input) {
+        if (!input || typeof input !== 'string') return null;
+        const trimmed = input.trim();
+        if (!trimmed) return null;
+
+        const isDriveUrl = /drive\.google\.com|docs\.google\.com/i.test(trimmed);
+        if (isDriveUrl) {
+          const dMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+          if (dMatch) return dMatch[1];
+          const idMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+          if (idMatch) return idMatch[1];
+        }
+
+        // Raw Google Drive file ID (no slashes, no dots)
+        if (/^[a-zA-Z0-9_-]{20,}$/.test(trimmed)) return trimmed;
+        return null;
+      }
+
+      // Universal image URL resolver: supports Google Drive, direct URLs, and local paths
+      function resolveImageUrls(link) {
+        if (!link || typeof link !== 'string') return null;
+        const trimmed = link.trim();
+        if (!trimmed) return null;
+
+        const driveId = extractDriveFileId(trimmed);
+        if (driveId) {
+          return [
+            `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`,
+            `https://lh3.googleusercontent.com/d/${driveId}`,
+            `https://drive.google.com/uc?export=view&id=${driveId}`
+          ];
+        }
+
+        // Direct external URL (https://..., http://...) or relative local path (images/me.jpg)
+        return [trimmed];
+      }
+
+      // Helper to load an image with sequential fallback URLs
+      function loadImageWithFallbacks(imgEl, urls, onSuccess, onFail) {
+        let idx = 0;
+        imgEl.referrerPolicy = 'no-referrer';
+
+        imgEl.onload = function () {
+          if (onSuccess) onSuccess();
+        };
+        imgEl.onerror = function () {
+          idx += 1;
+          if (idx < urls.length) {
+            imgEl.src = urls[idx];
+          } else if (onFail) {
+            onFail();
+          }
+        };
+        imgEl.src = urls[0];
+      }
+
+      // Set current year in footer
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // ============================================================
+      // IN-PAGE CV MODAL & OBSERVATION PHOTO LIGHTBOX STATE
+      // ============================================================
+      const cvModal = document.getElementById('cv-modal');
+      const cvModalIframe = document.getElementById('cv-modal-iframe');
+      const cvModalClose = document.getElementById('cv-modal-close');
+      const cvModalDownload = document.getElementById('cv-modal-download');
+
+      const photoLightbox = document.getElementById('photo-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+
+      const lightboxItems = [];
+      let activeLightboxIdx = 0;
+
+      function openCvModal(embedUrl) {
+        if (!cvModal || !cvModalIframe || !embedUrl) return;
+        if (cvModalIframe.getAttribute('src') !== embedUrl) {
+          cvModalIframe.setAttribute('src', embedUrl);
+        }
+        cvModal.classList.remove('hidden');
+        cvModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCvModal() {
+        if (!cvModal) return;
+        cvModal.classList.add('hidden');
+        cvModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function renderLightboxItem(index) {
+        if (!lightboxItems.length) return;
+        activeLightboxIdx = (index + lightboxItems.length) % lightboxItems.length;
+        const item = lightboxItems[activeLightboxIdx];
+        lightboxImg.src = item.getSrc();
+        lightboxImg.alt = item.caption;
+        lightboxCaption.textContent = item.caption;
+
+        const hasMultiple = lightboxItems.length > 1;
+        lightboxPrev.classList.toggle('hidden', !hasMultiple);
+        lightboxNext.classList.toggle('hidden', !hasMultiple);
+      }
+
+      function openLightbox(index) {
+        if (!photoLightbox || !lightboxItems.length) return;
+        renderLightboxItem(index);
+        photoLightbox.classList.remove('hidden');
+        photoLightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        if (!photoLightbox) return;
+        photoLightbox.classList.add('hidden');
+        photoLightbox.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      if (cvModalClose) cvModalClose.addEventListener('click', closeCvModal);
+      if (cvModal) {
+        cvModal.addEventListener('click', (e) => {
+          if (e.target === cvModal) closeCvModal();
+        });
+      }
+
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightboxPrev) lightboxPrev.addEventListener('click', () => renderLightboxItem(activeLightboxIdx - 1));
+      if (lightboxNext) lightboxNext.addEventListener('click', () => renderLightboxItem(activeLightboxIdx + 1));
+      if (photoLightbox) {
+        photoLightbox.addEventListener('click', (e) => {
+          if (e.target === photoLightbox) closeLightbox();
+        });
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (cvModal && !cvModal.classList.contains('hidden')) closeCvModal();
+          if (photoLightbox && !photoLightbox.classList.contains('hidden')) closeLightbox();
+        } else if (photoLightbox && !photoLightbox.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') renderLightboxItem(activeLightboxIdx - 1);
+          if (e.key === 'ArrowRight') renderLightboxItem(activeLightboxIdx + 1);
+        }
+      });
+
+      // Apply Profile Pic, Observation Images, and CV PDF links
+      function hydrateDriveMedia() {
+        // 1. Profile Picture
+        const profileUrls = resolveImageUrls(MEDIA_CONFIG.profilePic);
+        const profileImg = document.getElementById('profile-pic-img');
+        const profileFallback = document.getElementById('profile-pic-fallback');
+        if (profileUrls && profileImg && profileFallback) {
+          loadImageWithFallbacks(
+            profileImg,
+            profileUrls,
+            () => {
+              profileFallback.classList.add('hidden');
+              profileImg.classList.remove('hidden');
+            },
+            () => {
+              profileImg.classList.add('hidden');
+              profileFallback.classList.remove('hidden');
+            }
+          );
+        }
+
+        // 2. Observation Image Slots (Clickable for Full-View Lightbox)
+        document.querySelectorAll('.obs-img-slot').forEach((slotEl) => {
+          const obsKey = slotEl.getAttribute('data-obs');
+          const slotKey = slotEl.getAttribute('data-slot');
+          const link = MEDIA_CONFIG.observations?.[obsKey]?.[slotKey];
+          const urls = resolveImageUrls(link);
+          if (!urls) return;
+
+          const placeholder = slotEl.querySelector('.obs-placeholder');
+          const headerSpans = slotEl.querySelectorAll('div:first-child span');
+          const slotLabel = headerSpans.length >= 2
+            ? `${headerSpans[0].textContent} · ${headerSpans[1].textContent}`
+            : `${obsKey.toUpperCase()} · ${slotKey.toUpperCase()}`;
+          const obsCardTitle = slotEl.closest('article')?.querySelector('h3')?.textContent?.trim();
+          const caption = obsCardTitle ? `${obsCardTitle} — ${slotLabel}` : slotLabel;
+
+          const img = document.createElement('img');
+          img.alt = caption;
+          img.loading = 'lazy';
+          img.className = 'w-full h-44 object-cover rounded-xl border border-neutral-900/12 my-2.5 cursor-zoom-in transition-transform duration-200 hover:scale-[1.02]';
+          loadImageWithFallbacks(img, urls, null, null);
+
+          const itemIndex = lightboxItems.length;
+          lightboxItems.push({
+            getSrc: () => img.currentSrc || img.src || urls[0],
+            caption
+          });
+
+          img.addEventListener('click', () => openLightbox(itemIndex));
+
+          if (placeholder) {
+            placeholder.replaceWith(img);
+          }
+        });
+
+        // 3. CV PDF In-Page Viewer & Download Buttons
+        const rawCv = (MEDIA_CONFIG.cvPdf || '').trim();
+        const cvId = extractDriveFileId(rawCv);
+        const viewBtn = document.getElementById('cv-view-btn');
+        const downloadBtn = document.getElementById('cv-download-btn');
+
+        let embedCvUrl = '';
+        let downloadCvUrl = '';
+
+        if (cvId) {
+          embedCvUrl = `https://drive.google.com/file/d/${cvId}/preview`;
+          downloadCvUrl = `https://drive.google.com/uc?export=download&id=${cvId}`;
+        } else if (rawCv) {
+          embedCvUrl = rawCv;
+          downloadCvUrl = rawCv;
+        }
+
+        if (embedCvUrl && viewBtn) {
+          viewBtn.addEventListener('click', () => openCvModal(embedCvUrl));
+        }
+
+        if (downloadCvUrl && downloadBtn) {
+          downloadBtn.href = downloadCvUrl;
+          if (!cvId) downloadBtn.setAttribute('download', '');
+          if (cvModalDownload) {
+            cvModalDownload.href = downloadCvUrl;
+            if (!cvId) cvModalDownload.setAttribute('download', '');
+          }
+        } else if (downloadBtn) {
+          downloadBtn.addEventListener('click', (e) => e.preventDefault());
+        }
+      }
+
+      // ============================================================
+      // 1. MOBILE NAVIGATION, STICKY HEADER BORDER & BG SCROLL FADE
+      // ============================================================
+      const topNav = document.getElementById('top-nav');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const persistentBg = document.getElementById('persistent-bg');
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (mobileMenu) mobileMenu.classList.add('hidden');
+        });
+      });
+
+      function updateScrollEffects() {
+        const scrollY = window.scrollY || window.pageYOffset;
+
+        // Sticky header border
+        if (topNav) {
+          if (scrollY > 18) {
+            topNav.classList.add('border-neutral-900/10', 'shadow-sm');
+          } else {
+            topNav.classList.remove('border-neutral-900/10', 'shadow-sm');
+          }
+        }
+
+        // Smoothly fade fixed background from 1.0 (Hero) down to 0.35 (Main Content)
+        if (persistentBg) {
+          const fadeEnd = Math.max(window.innerHeight * 0.65, 340);
+          const progress = Math.min(1, Math.max(0, scrollY / fadeEnd));
+          const targetOpacity = 1 - progress * 0.65; // 1.0 -> 0.35
+          persistentBg.style.opacity = targetOpacity.toFixed(3);
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollEffects, { passive: true });
+      window.addEventListener('resize', updateScrollEffects, { passive: true });
+
+      // ============================================================
+      // 2. SLIDE-IN FROM BOTH SIDES CHOREOGRAPHY
+      // ============================================================
+      function triggerHeroEntrance() {
+        const heroAnims = document.querySelectorAll('[data-hero-anim]');
+        heroAnims.forEach((el) => el.classList.add('anim-visible'));
+      }
+
+      // Scroll reveal for below-the-fold sections (triggers once, then stays static)
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('anim-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      document.querySelectorAll('.scroll-reveal').forEach((el) => revealObserver.observe(el));
+
+      // ============================================================
+      // 3. INTERACTIVE 3D CONCEPTUAL SKETCH EARTH (HTML5 CANVAS)
+      //    - Unfolds & assembles on page load (~2.3s)
+      //    - Stops completely static after assembly
+      //    - Natural non-inverted drag rotation with gentle inertia
+      //    - Refined ink contours, landmass cross-hatching & terminator
+      // ============================================================
+      const canvas = document.getElementById('earth-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Earth projection state (centered on India: ~78°E, ~20°N)
+      const BASE_LON = -78 * (Math.PI / 180);
+      const BASE_LAT = 18 * (Math.PI / 180);
+      const AXIAL_TILT = 23.5 * (Math.PI / 180);
+
+      let rotY = BASE_LON;
+      let rotX = BASE_LAT;
+      let velY = 0;
+      let velX = 0;
+
+      // Opening Unfold/Assemble animation state
+      let assembleProgress = 0; // 0 = unfolded/expanded, 1 = assembled & static
+      let isAssembling = true;
+      let assembleStartTime = 0;
+      const ASSEMBLE_DURATION = 2300; // ms
+
+      // Interaction state
+      let isDragging = false;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+      let rafId = null;
+
+      // More detailed stylized continent outlines [lat, lon] in degrees
+      const CONTINENTS = [
+        {
+          name: 'Asia & India',
+          tint: 'rgba(110, 136, 103, 0.24)',
+          coords: [
+            [70, 60], [73, 82], [72, 108], [67, 138], [60, 146], [52, 141],
+            [42, 131], [35, 128], [30, 122], [23, 117], [20, 109], [11, 109],
+            [8, 102], [15, 98], [22, 91], [21, 87], [16, 81], [9, 78],
+            [8, 77], [12, 75], [19, 73], [23, 69], [25, 62], [27, 56],
+            [30, 49], [36, 44], [42, 48], [50, 52], [60, 58], [70, 60]
+          ]
+        },
+        {
+          name: 'Europe',
+          tint: 'rgba(142, 166, 132, 0.20)',
+          coords: [
+            [70, 28], [68, 44], [62, 55], [52, 45], [45, 38], [41, 29],
+            [37, 23], [40, 18], [44, 12], [43, 5], [37, -6], [43, -9],
+            [49, -4], [54, 6], [60, 5], [66, 14], [70, 28]
+          ]
+        },
+        {
+          name: 'Africa',
+          tint: 'rgba(232, 168, 56, 0.18)',
+          coords: [
+            [36, -6], [37, 10], [32, 22], [31, 32], [22, 37], [12, 44],
+            [11, 51], [2, 45], [-10, 40], [-25, 34], [-34, 24], [-34, 18],
+            [-22, 14], [-6, 12], [4, 9], [5, -4], [7, -12], [15, -17],
+            [26, -14], [36, -6]
+          ]
+        },
+        {
+          name: 'Australia',
+          tint: 'rgba(212, 130, 42, 0.17)',
+          coords: [
+            [-12, 131], [-12, 142], [-20, 149], [-28, 153], [-38, 148],
+            [-36, 138], [-34, 115], [-22, 114], [-15, 124], [-12, 131]
+          ]
+        },
+        {
+          name: 'North America',
+          tint: 'rgba(142, 166, 132, 0.20)',
+          coords: [
+            [68, -162], [70, -135], [68, -98], [58, -78], [52, -56],
+            [44, -64], [36, -76], [25, -81], [29, -95], [19, -96],
+            [14, -88], [18, -104], [28, -114], [38, -123], [52, -130],
+            [60, -148], [68, -162]
+          ]
+        },
+        {
+          name: 'South America',
+          tint: 'rgba(110, 136, 103, 0.22)',
+          coords: [
+            [11, -74], [10, -62], [2, -50], [-6, -35], [-22, -41],
+            [-36, -56], [-54, -68], [-48, -75], [-20, -71], [-5, -81],
+            [6, -77], [11, -74]
+          ]
+        }
+      ];
+
+      // Key Observational Pins (Ladakh & Kerala)
+      const PINS = [
+        { name: 'Ladakh', lat: 34.15, lon: 77.58, color: '#E89B35' },
+        { name: 'Kerala', lat: 10.85, lon: 76.27, color: '#6E8867' }
+      ];
+
+      // Deterministic small wobble for hand-drawn ink aesthetic (never flickers when static)
+      function sketchWobble(seed, amp) {
+        return Math.sin(seed * 12.9898) * amp;
+      }
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        renderFrame();
+      }
+
+      // Convert lat/lon (degrees) to rotated 3D point on sphere
+      // Sign convention verified:
+      //  +rotY moves front-facing (+z) points in +x (RIGHT)
+      //  +rotX moves front-facing (+z) points in +y (DOWN)
+      function projectPoint(latDeg, lonDeg, radius, expandFactor, extraSpin) {
+        const lat = latDeg * (Math.PI / 180);
+        const lon = lonDeg * (Math.PI / 180) + rotY + extraSpin;
+
+        // Spherical to Cartesian (+y is down on screen, +z is toward viewer)
+        const x = Math.cos(lat) * Math.sin(lon);
+        const y = -Math.sin(lat);
+        const z = Math.cos(lat) * Math.cos(lon);
+
+        // Pitch around X: +rotX tilts front face (+z) DOWN (+y)
+        const cosX = Math.cos(rotX);
+        const sinX = Math.sin(rotX);
+        const y1 = y * cosX + z * sinX;
+        const z1 = -y * sinX + z * cosX;
+
+        // Axial tilt around Z (23.5 deg)
+        const cosZ = Math.cos(AXIAL_TILT);
+        const sinZ = Math.sin(AXIAL_TILT);
+        const x2 = x * cosZ - y1 * sinZ;
+        const y2 = x * sinZ + y1 * cosZ;
+
+        const r = radius * expandFactor;
+        const cx = width / 2;
+        const cy = height / 2 + 8;
+
+        return {
+          x: cx + x2 * r,
+          y: cy + y2 * r,
+          z: z1,
+          visible: z1 > -0.05
+        };
+      }
+
+      // Draw a sketched polyline from projected points
+      function drawSketchedPath(points, strokeStyle, lineWidth, alpha, dash) {
+        if (points.length < 2) return;
+        ctx.save();
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidth;
+        ctx.globalAlpha = alpha;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (dash) ctx.setLineDash(dash);
+
+        let drawing = false;
+        ctx.beginPath();
+        for (let i = 0; i < points.length; i++) {
+          const p = points[i];
+          if (p.visible) {
+            const wx = p.x + sketchWobble(i * 1.7, 0.55);
+            const wy = p.y + sketchWobble(i * 2.3, 0.55);
+            if (!drawing) {
+              ctx.moveTo(wx, wy);
+              drawing = true;
+            } else {
+              ctx.lineTo(wx, wy);
+            }
+          } else {
+            drawing = false;
+          }
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Draw diagonal hand-sketched ink hatching inside current clip region
+      function drawInkHatching(cx, cy, radius, spacing, alpha, angleRad) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angleRad);
+        ctx.strokeStyle = `rgba(62, 43, 31, ${alpha})`;
+        ctx.lineWidth = 0.75;
+        ctx.beginPath();
+        for (let x = -radius * 1.5; x <= radius * 1.5; x += spacing) {
+          ctx.moveTo(x, -radius * 1.5);
+          ctx.lineTo(x, radius * 1.5);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        const t = easeOutCubic(Math.min(1, Math.max(0, assembleProgress)));
+        const baseRadius = Math.min(width, height) * (width < 640 ? 0.36 : 0.34);
+        const cx = width / 2;
+        const cy = height / 2 + 8;
+
+        // Unfold/assemble offsets (at t=0, elements are expanded & spun; at t=1, cleanly assembled)
+        const unfoldSpin = (1 - t) * 1.15;
+        const sphereExpand = 1 + (1 - t) * 0.28;
+        const ringExpand = 1 + (1 - t) * 0.42;
+
+        // 1. Inclined Celestial Equatorial / Ecliptic Orbital Rings + Degree Ticks + Mini Stars
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(AXIAL_TILT);
+
+        const rxOuter = baseRadius * 1.44 * ringExpand;
+        const ryOuter = baseRadius * 0.42 * ringExpand;
+
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rxOuter, ryOuter, -0.16, 0, Math.PI * 2 * Math.min(1, t * 1.15));
+        ctx.strokeStyle = 'rgba(62, 43, 31, 0.18)';
+        ctx.lineWidth = 1.15;
+        ctx.setLineDash([5, 6]);
+        ctx.stroke();
+
+        // Hand-drawn degree ticks along the outer celestial ring
+        ctx.setLineDash([]);
+        const tickCount = 36;
+        for (let i = 0; i < tickCount; i++) {
+          const a = (i / tickCount) * Math.PI * 2;
+          if (a > Math.PI * 2 * Math.min(1, t * 1.15)) break;
+          const cosA = Math.cos(a);
+          const sinA = Math.sin(a);
+          const tx = cosA * rxOuter;
+          const ty = sinA * ryOuter;
+          const rot = -0.16;
+          const px = tx * Math.cos(rot) - ty * Math.sin(rot);
+          const py = tx * Math.sin(rot) + ty * Math.cos(rot);
+          const len = i % 3 === 0 ? 5 : 2.5;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px * (1 + len / rxOuter), py * (1 + len / ryOuter));
+          ctx.strokeStyle = 'rgba(62, 43, 31, 0.24)';
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+
+        // Inner ecliptic arc (Amber Glow)
+        ctx.beginPath();
+        ctx.ellipse(0, 0, baseRadius * 1.24 * ringExpand, baseRadius * 0.34 * ringExpand, 0.22, 0, Math.PI * 2 * Math.min(1, t * 1.25));
+        ctx.strokeStyle = 'rgba(212, 130, 42, 0.38)';
+        ctx.lineWidth = 1.1;
+        ctx.setLineDash([2, 4]);
+        ctx.stroke();
+        ctx.restore();
+
+        // 2. Soft Sage-Tinted Earth Silhouette Backdrop (keeps hero text legible)
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, baseRadius * sphereExpand, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(231, 238, 227, ${0.65 * t})`;
+        ctx.fill();
+        ctx.restore();
+
+        // 3. Hand-Sketched Latitude Parallels (Double-pass for ink depth)
+        const latitudes = [-60, -30, 0, 30, 60];
+        latitudes.forEach((lat, idx) => {
+          const pieceT = Math.min(1, Math.max(0, (t - idx * 0.04) / 0.8));
+          const pts = [];
+          const steps = 64;
+          const maxStep = Math.floor(steps * pieceT);
+          for (let s = 0; s <= maxStep; s++) {
+            const lon = -180 + (360 * s) / steps;
+            pts.push(projectPoint(lat, lon, baseRadius, sphereExpand, unfoldSpin));
+          }
+          const isEquator = lat === 0;
+          drawSketchedPath(
+            pts,
+            isEquator ? 'rgba(62, 43, 31, 0.24)' : 'rgba(62, 43, 31, 0.12)',
+            isEquator ? 1.2 : 0.85,
+            pieceT,
+            isEquator ? [4, 4] : null
+          );
+        });
+
+        // 4. Hand-Sketched Longitude Meridians
+        for (let lon = -180; lon < 180; lon += 30) {
+          const pieceExpand = 1 + (1 - t) * (0.35 + ((lon + 180) % 90) * 0.002);
+          const pts = [];
+          const steps = 40;
+          const maxStep = Math.floor(steps * Math.min(1, t * 1.15));
+          for (let s = 0; s <= maxStep; s++) {
+            const lat = -85 + (170 * s) / steps;
+            pts.push(projectPoint(lat, lon, baseRadius, pieceExpand, unfoldSpin));
+          }
+          drawSketchedPath(pts, 'rgba(62, 43, 31, 0.11)', 0.85, t * 0.9, null);
+        }
+
+        // 5. Stylized Hand-Drawn Continents (Watercolor wash + delicate diagonal ink hatching + contour)
+        CONTINENTS.forEach((cont, cIdx) => {
+          const cExpand = 1 + (1 - t) * (0.26 + cIdx * 0.045);
+          const projected = cont.coords.map(([lat, lon]) =>
+            projectPoint(lat, lon, baseRadius, cExpand, unfoldSpin)
+          );
+
+          const visibleCount = projected.filter((p) => p.visible).length;
+          if (visibleCount > 3) {
+            ctx.save();
+            ctx.beginPath();
+            let started = false;
+            projected.forEach((p) => {
+              if (p.visible) {
+                if (!started) {
+                  ctx.moveTo(p.x, p.y);
+                  started = true;
+                } else {
+                  ctx.lineTo(p.x, p.y);
+                }
+              }
+            });
+            ctx.closePath();
+            ctx.fillStyle = cont.tint;
+            ctx.globalAlpha = t * 0.95;
+            ctx.fill();
+
+            // Delicate hand-sketched cross-hatching inside landmass
+            ctx.clip();
+            drawInkHatching(cx, cy, baseRadius * cExpand, 7.5, 0.08 * t, -Math.PI / 5);
+            ctx.restore();
+          }
+
+          // Ink contour stroke (Walnut Brown)
+          drawSketchedPath(projected, 'rgba(62, 43, 31, 0.35)', 1.25, t, null);
+        });
+
+        // 6. Subtle Shaded Terminator / Crescent Shadow (Fine Ink Hatching on right-lower limb)
+        if (t > 0.35) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, baseRadius * sphereExpand, 0, Math.PI * 2);
+          ctx.clip();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, baseRadius * sphereExpand, -Math.PI * 0.35, Math.PI * 0.72);
+          ctx.arc(cx - baseRadius * 0.42 * sphereExpand, cy - baseRadius * 0.18 * sphereExpand, baseRadius * 1.02 * sphereExpand, Math.PI * 0.55, -Math.PI * 0.45, true);
+          ctx.closePath();
+          ctx.clip();
+
+          drawInkHatching(cx, cy, baseRadius * sphereExpand, 5.5, 0.09 * t, Math.PI / 4);
+          ctx.restore();
+        }
+
+        // 7. Outer Hand-Sketched Sphere Rim (Double-pass Walnut ink sketch)
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, baseRadius * sphereExpand, 0, Math.PI * 2 * Math.min(1, t * 1.08));
+        ctx.strokeStyle = 'rgba(62, 43, 31, 0.30)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx + 1.2, cy - 1, baseRadius * sphereExpand + 1.6, 0.3, Math.PI * 1.85 * Math.min(1, t * 1.05));
+        ctx.strokeStyle = 'rgba(62, 43, 31, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+
+        // 8. Observational Pins for Ladakh & Kerala + Connecting Geodesic Arc
+        const ladakh = projectPoint(PINS[0].lat, PINS[0].lon, baseRadius, sphereExpand, unfoldSpin);
+        const kerala = projectPoint(PINS[1].lat, PINS[1].lon, baseRadius, sphereExpand, unfoldSpin);
+
+        if (ladakh.visible && kerala.visible && t > 0.7) {
+          const pinAlpha = Math.min(1, (t - 0.7) / 0.3);
+          ctx.save();
+          ctx.globalAlpha = pinAlpha;
+
+          ctx.beginPath();
+          ctx.moveTo(ladakh.x, ladakh.y);
+          ctx.quadraticCurveTo(
+            (ladakh.x + kerala.x) / 2 - 14,
+            (ladakh.y + kerala.y) / 2,
+            kerala.x,
+            kerala.y
+          );
+          ctx.strokeStyle = 'rgba(212, 130, 42, 0.78)';
+          ctx.lineWidth = 1.35;
+          ctx.setLineDash([3, 3]);
+          ctx.stroke();
+
+          [
+            { p: ladakh, label: 'Ladakh', color: PINS[0].color, offsetY: -10 },
+            { p: kerala, label: 'Kerala', color: PINS[1].color, offsetY: 16 }
+          ].forEach(({ p, label, color, offsetY }) => {
+            ctx.setLineDash([]);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 4.2, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.strokeStyle = '#3E2B1F';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            ctx.font = '600 13px Caveat, cursive';
+            ctx.fillStyle = 'rgba(62, 43, 31, 0.85)';
+            ctx.fillText(label, p.x + 8, p.y + offsetY * 0.4);
+          });
+
+          ctx.restore();
+        }
+      }
+
+      // Animation loop — runs ONLY while assembling or damping drag inertia, then STOPS STATIC
+      function tick(now) {
+        let needsNextFrame = false;
+
+        if (isAssembling) {
+          if (!assembleStartTime) assembleStartTime = now;
+          const elapsed = now - assembleStartTime;
+          assembleProgress = Math.min(1, elapsed / ASSEMBLE_DURATION);
+          if (assembleProgress >= 1) {
+            isAssembling = false;
+          } else {
+            needsNextFrame = true;
+          }
+        }
+
+        // Gentle inertia after drag release that settles cleanly to a static stop
+        if (!isDragging && (Math.abs(velY) > 0.00015 || Math.abs(velX) > 0.00015)) {
+          rotY += velY;
+          rotX = Math.max(-1.1, Math.min(1.1, rotX + velX));
+          velY *= 0.90;
+          velX *= 0.90;
+          needsNextFrame = true;
+        } else if (!isDragging) {
+          velY = 0;
+          velX = 0;
+        }
+
+        renderFrame();
+
+        if (needsNextFrame) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null; // Completely static rest!
+        }
+      }
+
+      function scheduleFrame() {
+        if (!rafId) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      // Pointer Drag Interaction (Mouse + Touch) — 100% natural direction
+      function onPointerDown(e) {
+        isDragging = true;
+        velY = 0;
+        velX = 0;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+      }
+
+      function onPointerMove(e) {
+        if (!isDragging) return;
+        const deltaX = e.clientX - lastPointerX;
+        const deltaY = e.clientY - lastPointerY;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+
+        // Same direction as cursor movement
+        const stepY = deltaX * 0.006;
+        const stepX = deltaY * 0.005;
+        rotY += stepY;
+        rotX = Math.max(-1.1, Math.min(1.1, rotX + stepX));
+        velY = stepY * 0.65;
+        velX = stepX * 0.65;
+        renderFrame();
+      }
+
+      function onPointerUp() {
+        if (isDragging) {
+          isDragging = false;
+          scheduleFrame(); // Let gentle inertia settle to a static stop
+        }
+      }
+
+      canvas.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('resize', resizeCanvas);
+
+      // Start everything cleanly on window load
+      window.onload = function () {
+        hydrateDriveMedia();
+        resizeCanvas();
+        updateScrollEffects();
+        triggerHeroEntrance();
+        scheduleFrame();
+      };
+    })();
+  </script>
+</body>
+</html>
