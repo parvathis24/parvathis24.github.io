@@ -1120,7 +1120,10 @@
           const slotKey = slotEl.getAttribute('data-slot');
           const link = MEDIA_CONFIG.observations?.[obsKey]?.[slotKey];
           const urls = resolveImageUrls(link);
-          if (!urls) return;
+          if (!urls) {
+    slotEl.style.display = 'none';
+    return;
+}
 
           const placeholder = slotEl.querySelector('.obs-placeholder');
           const headerSpans = slotEl.querySelectorAll('div:first-child span');
@@ -1148,7 +1151,15 @@
             placeholder.replaceWith(img);
           }
         });
+// Auto-adjust grid columns based on how many images each observation actually has
+document.querySelectorAll('article .grid').forEach((grid) => {
+    const visibleSlots = Array.from(grid.querySelectorAll('.obs-img-slot'))
+        .filter((el) => el.style.display !== 'none');
+    if (visibleSlots.length === 0) return;
 
+    grid.classList.remove('sm:grid-cols-3', 'sm:grid-cols-2', 'sm:grid-cols-1');
+    grid.classList.add(`sm:grid-cols-${visibleSlots.length}`);
+});
         // 3. CV PDF In-Page Viewer & Download Buttons
         const rawCv = (MEDIA_CONFIG.cvPdf || '').trim();
         const cvId = extractDriveFileId(rawCv);
